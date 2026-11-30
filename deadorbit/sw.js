@@ -1,6 +1,6 @@
 // Dead Orbit service worker: network-first for the page and game code (always fresh), cache-first for the
 // recorded audio (immutable files, kept in their own cache so a version bump doesn't re-download them).
-const V = 'deadorbit-v1873', A = 'deadorbit-audio-v1';
+const V = 'deadorbit-v1874', A = 'deadorbit-audio-v1';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(['./', 'index.html', 'game.js?v=184', 'manifest.json'])).catch(() => { })); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== A).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
